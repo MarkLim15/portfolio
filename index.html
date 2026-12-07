@@ -9,6 +9,7 @@
 </head>
 
 <body>
+  <canvas id="network-bg" aria-hidden="true"></canvas>
   <a class="skip" href="#main">Skip to content</a>
 
   <header>
@@ -27,25 +28,32 @@
   <main id="main">
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="wrap hero-stage">
-        <div class="hero-copy">
-          <p class="hero-label">NETWORKS<br>ROBOTICS<br>EMBEDDED SYSTEMS</p>
+<div class="hero-copy">
+          <p class="hero-label">NETWORKING<br>SWITCHING & ROUTING <br>ROBOTICS SYSTEMS</p>
 
           <h1 id="hero-title">
             <span>MARK</span>
             <span>ANTHONY</span>
-            <span class="surname">LIM</span>
+            <span>LIM</span>
           </h1>
 
-          <p class="hero-role">Aspiring Network Engineer</p>
+          <p class="hero-role">CCNA Certified - Aspiring Network Engineer</p>
           <p class="hero-description">
             From building networks to finding out why they break.
             Explore my labs, troubleshooting, and hands-on projects.
           </p>
 
-          <div class="actions">
-            <a class="button primary" href="#work">Explore my projects ↗</a>
-            <a class="text-link" href="#contact">Let’s connect →</a>
-          </div>
+        <div class="actions">
+          <a class="button primary" href="#work">Explore my projects ↗</a>
+
+          <a class="button resume-button"
+            href="assets/Mark_Lim_IT_NET.pdf"
+            download>
+            Download Resume ↓
+          </a>
+
+          <a class="text-link" href="#contact">Let’s connect →</a>
+        </div>
         </div>
 
         <figure class="hero-portrait">
@@ -59,7 +67,7 @@
 
       <div class="hero-bottom">
         <div class="wrap hero-bottom-inner">
-          <p class="status">Antipolo, Philippines · Studying toward CCNA</p>
+          <p class="status">Antipolo, Philippines </p>
           <a class="explore" href="#work">Discover my work <span>↓</span></a>
         </div>
       </div>
@@ -69,10 +77,10 @@
       <section id="work">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">01 / Selected work</p>
-            <h2>Inside the network.</h2>
+            <p class="eyebrow">01 / Documented works</p>
+            <h2>Inside the Network.</h2>
           </div>
-          <p>Practical projects, troubleshooting, and evidence you can explore.</p>
+          <p>My documentation and compilation of network configuration during my CCNA study</p>
         </div>
 
         <article class="card featured">
@@ -159,8 +167,8 @@
             <div class="skill-group">
               <h4>Routing &amp; switching</h4>
               <div class="tags">
-                <span>IPv4 / IPv6</span><span>Subnetting</span>
-                <span>VLANs / ROAS</span><span>OSPF</span>
+                <span>IPv4 / IPv6 adressing </span><span>Subnetting</span>
+                <span>VLANs / Inter-VLAN routing (ROAS)</span><span>OSPF</span>
                 <span>STP / RSTP</span><span>EtherChannel</span>
               </div>
             </div>
@@ -169,8 +177,8 @@
               <h4>Services &amp; security</h4>
               <div class="tags">
                 <span>DHCP / DNS</span><span>NAT / PAT</span>
-                <span>ACLs</span><span>SSH</span>
-                <span>Port security</span><span>DHCP snooping</span>
+                <span>ACLs Standard and Extended </span><span>SSH</span>
+                <span>Port security</span><span>DHCP snooping</span><span>Dynamic ARP inspection</span>
               </div>
             </div>
 
@@ -187,6 +195,20 @@
 
           <article class="card panel">
             <h3>Credentials you can verify</h3>
+
+            <a class="badge-row"
+                href="https://www.credly.com/badges/a48ab3c7-54e9-4af1-959f-dfd164a9de38/public_url"
+                target="_blank" rel="noopener noreferrer">
+              <img
+                 src="https://images.credly.com/images/683783d8-eaac-4c37-a14d-11bd8a36321d/ccna_600.png"
+                 alt="Cisco Certified Network Associate (CCNA) badge"
+                 loading="lazy">
+              <div>
+                <h4>Cisco Certified Network Associate</h4>
+                <p>Cisco · CCNA 200-301 · December 2026</p>
+              </div>
+              <span aria-hidden="true">↗</span>
+              </a>
 
             <a class="badge-row"
                href="https://www.credly.com/badges/80489303-a96a-4c34-9545-cd7a5bff26a7/public_url"
@@ -227,7 +249,7 @@
               <span aria-hidden="true">↗</span>
             </a>
 
-            <p class="study-note">Currently studying toward CCNA certification.</p>
+            
           </article>
         </div>
       </section>
@@ -540,6 +562,7 @@
     <p>BS Computer Engineering · 2019–2024<br>Rizal Technological University, Pasig City.</p>
     <h3>Additional training and eligibility</h3>
     <p>
+      CISCO CCNA 200 - 301 v1.1 · December 2026<br>
       TESDA Robotics Technologist II · April 2026<br>
       Civil Service Examination — Professional Level · December 2025.
     </p>
@@ -629,6 +652,190 @@
 
     setupImageFallbacks(document);
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Animated constellation topology: drifting nodes, dynamically linked edges, and twinkling glow.
+    (() => {
+      const canvas = document.getElementById("network-canvas");
+      const stage = canvas?.closest(".hero-stage");
+      if (!canvas || !stage) return;
+
+      const ctx = canvas.getContext("2d", { alpha: true });
+      if (!ctx) return;
+
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+      let width = 0, height = 0, raf = 0, last = 0;
+      let nodes = [];
+      let dpr = 1;
+
+      let seed = 20261207;
+      const random = () => {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        return seed / 4294967296;
+      };
+
+      function createNodes() {
+        const count = Math.max(54, Math.min(112, Math.round(width / 11)));
+        nodes = Array.from({ length: count }, (_, i) => ({
+          x: random() * width,
+          y: random() * height,
+          z: .35 + random() * .9,
+          vx: (random() - .5) * .12,
+          vy: (random() - .5) * .12,
+          radius: .9 + random() * 1.7,
+          phase: random() * Math.PI * 2,
+          pulse: .7 + random() * .3,
+          twinkle: .5 + random() * 1.8,
+          bright: random() > .83,
+          id: i
+        }));
+      }
+
+      function resize() {
+        const rect = stage.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = Math.max(1, rect.width);
+        height = Math.max(1, rect.height);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        canvas.style.width = width + "px";
+        canvas.style.height = height + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        createNodes();
+        draw(performance.now());
+      }
+
+      function draw(time = 0) {
+        const dt = Math.min(2.2, last ? (time - last) / 16.67 : 1);
+        last = time;
+        ctx.clearRect(0, 0, width, height);
+
+        pointer.x += (pointer.tx - pointer.x) * .025;
+        pointer.y += (pointer.ty - pointer.y) * .025;
+
+        const projected = nodes.map(node => {
+          if (!reduceMotion) {
+            node.x += node.vx * dt;
+            node.y += node.vy * dt;
+            // Gentle wrap keeps the field continuously moving without abrupt resets.
+            if (node.x < -18) node.x = width + 18;
+            if (node.x > width + 18) node.x = -18;
+            if (node.y < -18) node.y = height + 18;
+            if (node.y > height + 18) node.y = -18;
+          }
+
+          const depth = .72 + node.z * .38;
+          const parallaxX = pointer.x * 20 * node.z;
+          const parallaxY = pointer.y * 14 * node.z;
+          return {
+            x: width * .5 + (node.x - width * .5) * depth + parallaxX,
+            y: height * .5 + (node.y - height * .5) * depth + parallaxY,
+            scale: depth,
+            alpha: .48 + node.z * .34
+          };
+        });
+
+        // Connect nearby moving points; links naturally change as the constellation drifts.
+        const maxDistance = Math.min(190, Math.max(105, width * .22));
+        for (let i = 0; i < projected.length; i++) {
+          const a = projected[i];
+          const neighbors = [];
+          for (let j = i + 1; j < projected.length; j++) {
+            const b = projected[j];
+            const distance = Math.hypot(a.x - b.x, a.y - b.y);
+            if (distance < maxDistance) neighbors.push({ point: b, distance });
+          }
+          neighbors.sort((m, n) => m.distance - n.distance);
+          neighbors.slice(0, 3).forEach(({ point: b, distance }) => {
+            const proximity = 1 - distance / maxDistance;
+            const alpha = proximity * Math.min(a.alpha, b.alpha);
+            // Soft halo underneath each fine connection.
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = `rgba(111, 190, 255, ${alpha * .12})`;
+            ctx.lineWidth = 2.8;
+            ctx.shadowColor = "rgba(91, 177, 255, .5)";
+            ctx.shadowBlur = 8;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = `rgba(174, 204, 255, ${alpha * .42})`;
+            ctx.lineWidth = .65 + proximity * .35;
+            ctx.shadowBlur = 0;
+            ctx.stroke();
+          });
+        }
+
+        // Twinkling nodes with a bright center and a soft atmospheric glow.
+        nodes.forEach((node, i) => {
+          const p = projected[i];
+          const shimmer = .55 + (Math.sin(time * .001 * node.twinkle + node.phase) + 1) * .225;
+          const radius = node.radius * p.scale * (node.bright ? 1.45 : 1);
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, radius * (node.bright ? 8 : 5), 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(79, 170, 255, ${shimmer * (node.bright ? .12 : .055)})`;
+          ctx.shadowColor = "rgba(90, 185, 255, .95)";
+          ctx.shadowBlur = node.bright ? 25 : 13;
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, radius * 2.1, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(125, 204, 255, ${shimmer * .22})`;
+          ctx.shadowBlur = 12;
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(224, 244, 255, ${Math.min(1, shimmer * p.alpha)})`;
+          ctx.shadowColor = "rgba(126, 205, 255, 1)";
+          ctx.shadowBlur = node.bright ? 17 : 8;
+          ctx.fill();
+
+          if (node.bright) {
+            // Tiny star glint on selected brighter nodes, like the reference image.
+            const glint = radius * (3.2 + shimmer * .8);
+            ctx.beginPath();
+            ctx.moveTo(p.x - glint, p.y);
+            ctx.lineTo(p.x + glint, p.y);
+            ctx.moveTo(p.x, p.y - glint);
+            ctx.lineTo(p.x, p.y + glint);
+            ctx.strokeStyle = `rgba(197, 235, 255, ${shimmer * .46})`;
+            ctx.lineWidth = .7;
+            ctx.shadowColor = "rgba(108, 190, 255, .9)";
+            ctx.shadowBlur = 8;
+            ctx.stroke();
+          }
+          ctx.shadowBlur = 0;
+        });
+
+        if (!reduceMotion) raf = requestAnimationFrame(draw);
+      }
+
+      stage.addEventListener("pointermove", event => {
+        const rect = stage.getBoundingClientRect();
+        pointer.tx = (event.clientX - rect.left) / rect.width - .5;
+        pointer.ty = (event.clientY - rect.top) / rect.height - .5;
+      }, { passive: true });
+      stage.addEventListener("pointerleave", () => {
+        pointer.tx = 0;
+        pointer.ty = 0;
+      });
+
+      const observer = new ResizeObserver(resize);
+      observer.observe(stage);
+      resize();
+      if (!reduceMotion) raf = requestAnimationFrame(draw);
+      window.addEventListener("pagehide", () => {
+        cancelAnimationFrame(raf);
+        observer.disconnect();
+      }, { once: true });
+    })();
+
   </script>
+  <script src="network.js" defer></script>
 </body>
 </html>
