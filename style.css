@@ -123,7 +123,7 @@ header {
   font-size: clamp(68px, 8.8vw, 116px);
   font-weight: 900;
   line-height: .85;
-  letter-spacing: -.075em;
+  letter-spacing: -.035em;
 }
 
 .hero h1 span {
@@ -724,4 +724,316 @@ dialog::backdrop { background: #000c; backdrop-filter: blur(5px); }
     transition: none;
     transform: none !important;
   }
+}
+
+
+
+/* =========================================================
+   PROFESSIONAL FINISH
+   Subtle refinements to the existing navy + mint design.
+   Existing layout, content, and image assets are preserved.
+   ========================================================= */
+
+:root {
+  --bg: #081820;
+  --hero: #061519;
+  --panel: #102630;
+  --text: #f4f8f7;
+  --muted: #b2c1c3;
+  --accent: #a5e3c5;
+  --border: #2a444d;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(76, 139, 116, .08), transparent 46%),
+    var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.wrap {
+  width: min(1160px, calc(100% - 64px));
+}
+
+/* Navigation: clearer hierarchy, still understated. */
+header {
+  background: rgba(6, 21, 25, .92);
+  border-bottom-color: rgba(165, 227, 197, .16);
+}
+.navigation { min-height: 78px; }
+.nav-links a {
+  transition: color 180ms ease;
+}
+.nav-contact {
+  border-radius: 999px;
+  padding: 10px 16px;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+.nav-contact:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--hero);
+}
+
+/* Hero: sharpen the headline and give the intro more breathing room. */
+.hero {
+  background:
+    radial-gradient(ellipse at 76% 44%, rgba(91, 166, 132, .17), transparent 43%),
+    linear-gradient(112deg, #061519 0%, #091d24 62%, #0b211f 100%);
+}
+.hero-stage { min-height: 700px; }
+.hero h1 {
+  font-size: clamp(68px, 8.5vw, 112px);
+  letter-spacing: -.082em;
+  line-height: .88;
+}
+.hero h1 .surname { color: var(--accent); }
+.hero-description {
+  max-width: 390px;
+  font-size: 15px;
+  line-height: 1.8;
+}
+.hero-note { color: var(--accent); }
+.hero-bottom { border-top-color: rgba(165, 227, 197, .2); }
+
+/* Buttons: consistent shape, clear primary / outlined / text hierarchy. */
+.button {
+  min-height: 46px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+.button:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .18);
+}
+.button.primary {
+  box-shadow: 0 5px 18px rgba(165, 227, 197, .12);
+}
+.button.primary:hover {
+  box-shadow: 0 8px 24px rgba(165, 227, 197, .2);
+}
+.resume-button {
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+.resume-button:hover {
+  background: rgba(165, 227, 197, .1);
+  color: #e2fff0;
+}
+.text-link {
+  transition: color 180ms ease, transform 180ms ease;
+}
+.text-link:hover {
+  color: #e2fff0;
+  transform: translateX(2px);
+}
+
+/* Section rhythm and card surfaces. */
+section { padding-block: 48px; }
+#work { padding-top: 76px; }
+.section-heading { margin-bottom: 30px; }
+.section-heading > p { line-height: 1.8; }
+
+.card {
+  border-color: rgba(165, 227, 197, .15);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(17, 42, 51, .98), rgba(13, 34, 42, .98));
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .1);
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+.card:hover { border-color: rgba(165, 227, 197, .38); }
+.card-body, .panel { padding: 30px; }
+.featured .card-body, .thesis-card .card-body { padding: 38px; }
+
+.tags { gap: 8px; }
+.tags span {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(165, 227, 197, .07);
+  border-color: rgba(165, 227, 197, .2);
+}
+.media-label {
+  border: 1px solid rgba(165, 227, 197, .22);
+  border-radius: 999px;
+  padding: 6px 11px;
+}
+.badge-row { gap: 16px; }
+.badge-row img {
+  width: 70px;
+  height: 70px;
+  border: 1px solid #e5ebe8;
+}
+.badge-row h4 { font-size: 13px; }
+.badge-row p { line-height: 1.55; }
+
+/* Keep the topology legible and visually central. */
+.featured .media { min-height: 390px; }
+.media.contain { background: #edf1ef; }
+
+/* Make the thesis panel feel integrated with the rest of the site. */
+.thesis-visual {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(165, 227, 197, .15), transparent 58%),
+    linear-gradient(145deg, #0d252d, #091d24);
+}
+.thesis-symbol {
+  box-shadow: 0 0 32px rgba(165, 227, 197, .08);
+}
+
+/* Contact panel: clear final action without making it overly loud. */
+.contact {
+  border-color: rgba(165, 227, 197, .23);
+  border-radius: 18px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .13);
+}
+
+/* Restrained card motion on devices that support hover. */
+@media (hover: hover) and (pointer: fine) {
+  .featured:hover,
+  .thesis-card:hover,
+  .about-strip:hover,
+  .contact:hover,
+  .highlight:hover,
+  .case-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 17px 38px rgba(0, 0, 0, .17);
+  }
+  .highlight .media img {
+    transition: transform 350ms ease;
+  }
+  .highlight:hover .media img { transform: scale(1.025); }
+}
+
+/* Tablet tuning. */
+@media (max-width: 900px) {
+  .wrap { width: min(100% - 48px, 760px); }
+  .hero-stage { min-height: 640px; }
+  .hero h1 { font-size: clamp(58px, 8.4vw, 82px); }
+  .featured .card-body,
+  .thesis-card .card-body { padding: 30px; }
+}
+
+/* Mobile: preserve the current stacked layout and prevent cramped buttons. */
+@media (max-width: 640px) {
+  .wrap { width: calc(100% - 36px); }
+  .hero-stage { padding-top: 40px; }
+  .hero h1 { font-size: clamp(54px, 13vw, 80px); }
+  .hero-description { font-size: 14px; }
+  .hero-copy .actions { gap: 9px; }
+  .hero-copy .actions .button {
+    min-height: 43px;
+    padding-inline: 14px;
+    font-size: 11px;
+  }
+  .hero-copy .actions .text-link { padding-inline: 4px; }
+  section { padding-block: 32px; }
+  #work { padding-top: 48px; }
+  .card-body, .panel,
+  .featured .card-body,
+  .thesis-card .card-body { padding: 23px; }
+  .badge-row { gap: 12px; }
+  .badge-row img { width: 60px; height: 60px; }
+  .contact { padding: 27px; }
+}
+
+@media (max-width: 390px) {
+  .hero-copy .actions { align-items: flex-start; }
+  .hero-copy .actions .button { padding-inline: 11px; }
+}
+
+/* Accessibility: honor reduced-motion settings. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+
+
+/* Keep the background effect gentle and disable movement for motion-sensitive visitors. */
+@media (prefers-reduced-motion: reduce) {
+  body { animation: none; }
+}
+
+
+/* 3D animated topology layer behind the hero text and portrait. */
+.hero-stage { position: relative; }
+.network-canvas {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: .9;
+  mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 17%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 17%, #000 94%, transparent 100%);
+}
+.hero-copy { z-index: 3; }
+.hero-portrait { z-index: 1; }
+.hero-note { z-index: 4; }
+@media (max-width: 640px) {
+  .network-canvas { opacity: .55; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .network-canvas { opacity: .35; }
+}
+
+
+/* Full-page animated constellation background */
+#network-bg {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
+/* Keep site content above the fixed canvas. */
+body {
+  position: relative;
+  isolation: isolate;
+}
+body > *:not(#network-bg) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Let the constellation show through the hero and its lower strip. */
+.hero {
+  padding: 0;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 70% 45%,
+    rgba(81, 166, 135, 0.10),
+    transparent 55%
+  );
+}
+
+.hero-bottom {
+  position: relative;
+  z-index: 5;
+  border-top: 1px solid rgba(156, 219, 189, 0.16);
+  background: rgba(6, 20, 22, 0.55);
+}
+/* Hero name spacing adjustment */
+#hero-title span {
+  display: block !important;
+  line-height: 0.85 !important;
+  letter-spacing: -2px !important;
+  margin-bottom: 0 !important;
 }
